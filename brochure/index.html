@@ -934,72 +934,143 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* ===== Gestion locative / partenaires (page 14) ===== */
-.yield-box {
-  margin: 1rem 0 1.25rem;
-  padding: 1.1rem 1.5rem;
+/* ===== Page 14 — Gestion locative / Investissement ===== */
+.invest-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 5mm;
+  margin: 0.5rem 0 1rem;
+  min-height: 80mm;
+}
+.invest-hero__yield {
   background: var(--bg-dark);
   color: var(--bg);
+  padding: 1.4rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+}
+.invest-hero__yield::after {
+  content: "";
+  position: absolute;
+  right: -50px; top: -50px;
+  width: 170px; height: 170px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.28;
+  pointer-events: none;
+}
+.invest-hero__yield::before {
+  content: "";
+  position: absolute;
+  right: -30px; bottom: -30px;
+  width: 110px; height: 110px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.invest-hero__label {
+  font-size: 7.5pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+.invest-hero__amount {
+  font-family: var(--serif);
+  color: var(--accent-soft);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+.invest-hero__prefix {
+  display: block;
+  font-size: 11pt;
+  letter-spacing: 0.05em;
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.88;
+  margin-bottom: 0.35rem;
+}
+.invest-hero__value {
+  display: block;
+  font-size: 34pt;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.invest-hero__period {
+  display: block;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245,241,234, 0.62);
+  margin-top: 0.55rem;
+  font-weight: 400;
+}
+.invest-hero__note {
+  font-size: 7.5pt;
+  color: rgba(245,241,234, 0.55);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(212, 184, 136, 0.18);
+  position: relative;
+  z-index: 1;
+}
+.invest-hero__photo {
   position: relative;
   overflow: hidden;
   border-radius: 2px;
 }
-.yield-box::after {
-  content: "";
-  position: absolute;
-  right: -40px; top: -40px;
-  width: 140px; height: 140px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  opacity: 0.3;
-  pointer-events: none;
-}
-.yield-box__info { flex: 1; position: relative; z-index: 1; }
-.yield-box__label {
-  font-size: 7.5pt;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  margin-bottom: 0.4rem;
-  font-weight: 500;
-}
-.yield-box__note {
-  font-size: 8.5pt;
-  color: rgba(245,241,234, 0.72);
-  letter-spacing: 0.02em;
-  line-height: 1.55;
-}
-.yield-box__amount {
-  font-family: var(--serif);
-  font-size: 28pt;
-  color: var(--accent-soft);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  flex-shrink: 0;
-  text-align: right;
-  position: relative;
-  z-index: 1;
-}
-.yield-box__amount span {
-  font-size: 0.55em;
-  margin-left: 0.15rem;
-  letter-spacing: 0;
-  vertical-align: middle;
-}
-.yield-box__amount small {
+.invest-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  font-family: var(--sans);
-  font-size: 0.28em;
-  margin-top: 0.5rem;
-  letter-spacing: 0.25em;
-  color: rgba(245,241,234, 0.6);
-  text-transform: uppercase;
-  font-weight: 400;
 }
+.invest-hero__photo-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  color: #fff;
+  font-size: 7.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Bande de réassurance */
+.reassurance {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1.25rem;
+  background: linear-gradient(135deg, rgba(176, 141, 87, 0.12), rgba(212, 184, 136, 0.04));
+  border-left: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.reassurance__icon {
+  width: 34px; height: 34px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.reassurance p {
+  font-size: 10pt;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--fg);
+}
+.reassurance strong { color: var(--accent-dark); font-weight: 600; }
+.reassurance em { font-style: italic; color: var(--accent); font-weight: 500; }
 
 .partners {
   display: grid;
@@ -1381,9 +1452,11 @@ body {
   }
   .manifest__aside { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 1.5rem; }
   .stats, .place-metrics { grid-template-columns: repeat(2, 1fr); }
-  .materials-grid, .wellness-grid, .seasons, .cities, .partners { grid-template-columns: 1fr; }
-  .yield-box { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .yield-box__amount { text-align: left; font-size: 24pt; }
+  .materials-grid, .wellness-grid, .seasons, .cities, .partners, .invest-hero { grid-template-columns: 1fr; }
+  .invest-hero { min-height: 0; }
+  .invest-hero__photo img { height: 55mm; }
+  .invest-hero__value { font-size: 28pt; }
+  .reassurance { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .orient-points { grid-template-columns: 1fr; }
   .side-img, .split__media { height: 50mm; }
   .stats-photo, .place-img, .wellness-photo { height: 50mm; }
@@ -2182,26 +2255,39 @@ body {
 <!-- ===================================================== -->
 <section class="page" data-page="14">
   <div class="eyebrow">Gestion · Investissement</div>
-  <h2 class="h2">Et la gestion ?<br /><span class="italic">Nous nous en occupons</span>.</h2>
+  <h2 class="h2">Un chalet,<br />un <span class="italic">actif géré</span>.</h2>
   <div class="rule"></div>
 
-  <img src="https://lecambredaze.vercel.app/assets/images/lifestyle-terrace.jpg"
-       alt="Vue depuis la terrasse panoramique du chalet"
-       style="width:100%; height:42mm; object-fit:cover; margin-bottom: 0.85rem;" />
-
-  <p style="font-size: 10.5pt; line-height: 1.6; max-width: 145mm;">
-    Vous achetez le chalet. Nous nous occupons du reste. Mise en location
-    saisonnière, accueil des séjours sportifs et corporate, conciergerie
-    haut de gamme — le projet reste véritablement <strong style="color:var(--accent);">clé en main, même après la remise des clés</strong>.
-  </p>
-
-  <!-- Encart rentabilité -->
-  <div class="yield-box">
-    <div class="yield-box__info">
-      <div class="yield-box__label">Rentabilité locative annuelle moyenne</div>
-      <div class="yield-box__note">Estimation indicative basée sur les chalets équivalents de Font-Romeu en location saisonnière.</div>
+  <!-- Hero investissement : chiffre + photo confiance -->
+  <div class="invest-hero">
+    <div class="invest-hero__yield">
+      <div class="invest-hero__label">Rentabilité locative</div>
+      <div class="invest-hero__amount">
+        <span class="invest-hero__prefix">Jusqu'à</span>
+        <span class="invest-hero__value">80 000 €</span>
+        <span class="invest-hero__period">par an, en moyenne</span>
+      </div>
+      <div class="invest-hero__note">
+        Estimation indicative basée sur les chalets haut de gamme équivalents de Font-Romeu en location saisonnière.
+      </div>
     </div>
-    <div class="yield-box__amount">≈ 80 000<span>€</span><small>par an</small></div>
+    <div class="invest-hero__photo">
+      <img src="https://lecambredaze.vercel.app/assets/images/exterior-balcony.jpg" alt="Sur la terrasse du chalet, à Font-Romeu" />
+      <div class="invest-hero__photo-caption">Sur place · Font-Romeu</div>
+    </div>
+  </div>
+
+  <!-- Bande de réassurance -->
+  <div class="reassurance">
+    <svg class="reassurance__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+    <p>
+      <strong>Originaires de Font-Romeu</strong>, nous gérons sur place la
+      mise en location de chalets haut de gamme et toute la conciergerie.
+      Vous achetez avec nous — <em>nous nous occupons du reste</em>.
+    </p>
   </div>
 
   <!-- Partenaires -->
