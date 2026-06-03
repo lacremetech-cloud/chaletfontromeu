@@ -934,6 +934,125 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* ===== Gestión de alquiler / socios (página 14) ===== */
+.yield-box {
+  margin: 1rem 0 1.25rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--bg-dark);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.yield-box::after {
+  content: "";
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 140px; height: 140px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.yield-box__info { flex: 1; position: relative; z-index: 1; }
+.yield-box__label {
+  font-size: 7.5pt;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+.yield-box__note {
+  font-size: 8.5pt;
+  color: rgba(245,241,234, 0.72);
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+.yield-box__amount {
+  font-family: var(--serif);
+  font-size: 28pt;
+  color: var(--accent-soft);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  text-align: right;
+  position: relative;
+  z-index: 1;
+}
+.yield-box__amount span {
+  font-size: 0.55em;
+  margin-left: 0.15rem;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.yield-box__amount small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.28em;
+  margin-top: 0.5rem;
+  letter-spacing: 0.25em;
+  color: rgba(245,241,234, 0.6);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  margin-top: 0.5rem;
+}
+.partner {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  background: rgba(176, 141, 87, 0.04);
+  position: relative;
+}
+.partner__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+  fill: none;
+  stroke: currentColor;
+  display: block;
+}
+.partner__role {
+  font-size: 7pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.partner__name {
+  font-family: var(--serif);
+  font-size: 13pt;
+  font-weight: 500;
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+.partner p {
+  font-size: 9pt;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+.partner__url {
+  font-size: 8pt;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  border-top: 1px dotted var(--border);
+  padding-top: 0.5rem;
+  font-weight: 500;
+}
+
 /* ===== COMPARE (13) ===== */
 .compare {
   display: grid;
@@ -1262,7 +1381,9 @@ body {
   }
   .manifest__aside { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 1.5rem; }
   .stats, .place-metrics { grid-template-columns: repeat(2, 1fr); }
-  .materials-grid, .wellness-grid, .seasons, .cities { grid-template-columns: 1fr; }
+  .materials-grid, .wellness-grid, .seasons, .cities, .partners { grid-template-columns: 1fr; }
+  .yield-box { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .yield-box__amount { text-align: left; font-size: 24pt; }
   .orient-points { grid-template-columns: 1fr; }
   .side-img, .split__media { height: 50mm; }
   .stats-photo, .place-img, .wellness-photo { height: 50mm; }
@@ -2055,9 +2176,72 @@ body {
 </section>
 
 <!-- ===================================================== -->
-<!-- PAGE 14 — PROCESS D'ACQUISITION                        -->
+<!-- PAGE 14 — GESTIÓN DE ALQUILER LLAVE EN MANO            -->
 <!-- ===================================================== -->
 <section class="page" data-page="14">
+  <div class="eyebrow">Gestión · Inversión</div>
+  <h2 class="h2">¿Y la gestión?<br /><span class="italic">Nos encargamos</span>.</h2>
+  <div class="rule"></div>
+
+  <img src="https://lecambredaze.vercel.app/assets/images/lifestyle-terrace.jpg"
+       alt="Vista desde la terraza panorámica del chalet"
+       style="width:100%; height:42mm; object-fit:cover; margin-bottom: 0.85rem;" />
+
+  <p style="font-size: 10.5pt; line-height: 1.6; max-width: 145mm;">
+    Usted compra el chalet. Nosotros nos encargamos del resto. Alquiler
+    de temporada, acogida de estancias deportivas y corporativas,
+    conserjería de alta gama — el proyecto sigue siendo realmente
+    <strong style="color:var(--accent);">llave en mano, incluso después de la entrega de llaves</strong>.
+  </p>
+
+  <div class="yield-box">
+    <div class="yield-box__info">
+      <div class="yield-box__label">Rentabilidad anual media de alquiler</div>
+      <div class="yield-box__note">Estimación indicativa basada en chalets equivalentes en Font-Romeu en alquiler vacacional.</div>
+    </div>
+    <div class="yield-box__amount">≈ 80 000<span>€</span><small>al año</small></div>
+  </div>
+
+  <div class="partners">
+    <div class="partner">
+      <svg class="partner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+        <polyline points="7.5 19.79 7.5 14.6 3 12"/>
+        <polyline points="21 12 16.5 14.6 16.5 19.79"/>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+        <line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <div class="partner__role">Alquiler vacacional</div>
+      <h3 class="partner__name">Chalet Prestige Font-Romeu</h3>
+      <p>Anuncios multiplataforma, recepción de viajeros, limpieza y lavandería, mantenimiento, reportes y abono de los alquileres.</p>
+      <div class="partner__url">chalet-prestige-font-romeu.com</div>
+    </div>
+    <div class="partner">
+      <svg class="partner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 20l5-9 4 7 3-5 6 7"/>
+        <path d="M3 20h18"/>
+        <circle cx="18" cy="5" r="2"/>
+      </svg>
+      <div class="partner__role">Conserjería y estancias</div>
+      <h3 class="partner__name">Agence PMD</h3>
+      <p>Agencia de viajes deportivos para empresas, clubes y atletas: entrenamientos en altitud, seminarios corporativos, supervisión y conserjería premium.</p>
+      <div class="partner__url">agence-pmd.com</div>
+    </div>
+  </div>
+
+  <a class="page-wa" href="https://wa.me/message/SJWYIU76NKGZM1" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Hablar de la gestión de alquiler
+    <svg class="page-wa__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="page-num">14</div>
+</section>
+
+<!-- ===================================================== -->
+<!-- PAGE 15 — PROCESS D'ACQUISITION                        -->
+<!-- ===================================================== -->
+<section class="page" data-page="15">
   <div class="eyebrow">El proceso</div>
   <h2 class="h2">Cuatro etapas,<br /><span class="italic">sin presión</span>.</h2>
   <div class="rule"></div>
@@ -2131,13 +2315,13 @@ body {
     Iniciar el proceso
     <svg class="page-wa__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
-  <div class="page-num">14</div>
+  <div class="page-num">15</div>
 </section>
 
 <!-- ===================================================== -->
-<!-- PAGE 15 — CONFIDENTIALITÉ                              -->
+<!-- PAGE 16 — CONFIDENTIALITÉ                              -->
 <!-- ===================================================== -->
-<section class="page" data-page="15">
+<section class="page" data-page="16">
   <div class="eyebrow">Difusión · Acompañamiento</div>
   <h2 class="h2">Un acompañamiento<br /><span class="italic">integral</span>.</h2>
   <div class="rule"></div>
@@ -2180,13 +2364,13 @@ body {
     Contactar a Thibaut directamente
     <svg class="page-wa__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
-  <div class="page-num">15</div>
+  <div class="page-num">16</div>
 </section>
 
 <!-- ===================================================== -->
-<!-- PAGE 16 — CONTACT + CTA                                -->
+<!-- PAGE 17 — CONTACT + CTA                                -->
 <!-- ===================================================== -->
-<section class="page" data-page="16">
+<section class="page" data-page="17">
   <div class="final">
     <div class="eyebrow">Visita privada</div>
     <h2 class="final__title">Un solo paso<br />le <em>separa</em>.</h2>
@@ -2226,7 +2410,7 @@ body {
   <button class="nav-btn" id="prevBtn" aria-label="Página anterior" disabled>
     <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <div class="nav-counter" id="navCounter">01 / 16</div>
+  <div class="nav-counter" id="navCounter">01 / 17</div>
   <button class="nav-btn" id="nextBtn" aria-label="Página siguiente">
     <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
